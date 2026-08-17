@@ -356,7 +356,7 @@ func (s *FinanceService) ProcessReturn(appID, enterpriseID string, amount int64)
 			return domain.ErrNotFound
 		}
 		budget.DisbursedAmount -= amount
-		budget.HeldAmount -= amount
+		budget.HeldAmount += amount
 		u.SetBudget(budget)
 		app.Status = domain.StatusReturned
 		touch(&app, now)
